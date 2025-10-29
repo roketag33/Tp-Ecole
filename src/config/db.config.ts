@@ -1,0 +1,24 @@
+import { config } from 'dotenv';
+import { DataSource } from "typeorm";
+import { Product } from "../module/product/Product";
+import { Category } from "../module/category/Category";
+import { Order } from "../module/order/Order";
+import { OrderLine } from "../module/order/OrderLine";
+
+config({ path: '.env.local' });
+
+const AppDataSource = new DataSource({
+    type: "postgres",
+    host: process.env.DB_HOST,
+    port: parseInt(process.env.DB_PORT),
+    username: process.env.DB_USER,
+    password: process.env.DB_PW,
+    database: process.env.DB_NAME,
+    logging: false,
+    entities: [Product, Category, Order, OrderLine],
+    synchronize: true,
+    entitySkipConstructor: true,
+});
+
+export default AppDataSource;
+
